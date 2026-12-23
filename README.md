@@ -10,12 +10,6 @@ brew install kopermail-tui        # the terminal version
 brew install kopermail-gateway    # the gateway
 ```
 
-While this tap is still private, tap it over SSH instead:
-
-```bash
-brew tap bschelst/tap git@github.com:bschelst/homebrew-tap.git
-```
-
 Update with `brew upgrade`. The update notice inside the app only links to the release page, it does not install anything.
 
 Kopermail is not notarized yet. On the first start macOS blocks the app: open System Settings > Privacy & Security and click "Open Anyway". You only need to do this once.
