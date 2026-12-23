@@ -25,13 +25,14 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: tap this checkout
         run: |
           tap="$(brew --repository)/Library/Taps/bschelst/homebrew-tap"
           mkdir -p "$(dirname "$tap")"
           cp -R "$GITHUB_WORKSPACE" "$tap"
+          brew trust bschelst/tap
 
       - name: style
         run: brew style bschelst/tap

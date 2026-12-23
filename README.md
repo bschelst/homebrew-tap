@@ -4,6 +4,7 @@ Homebrew packages for [Kopermail](https://github.com/bschelst/kopermail) on macO
 
 ```bash
 brew tap bschelst/tap
+brew trust bschelst/tap           # newer Homebrew asks this once for a third-party tap
 brew install --cask kopermail     # the app
 brew install kopermail-tui        # the terminal version
 brew install kopermail-gateway    # the gateway
