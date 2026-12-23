@@ -15,13 +15,13 @@ class KopermailTui < Formula
   end
 
   depends_on arch: :arm64
-  depends_on :macos
+  depends_on macos: :sonoma
 
   def install
     bin.install "kopermail-tui"
   end
 
   test do
-    assert_predicate bin/"kopermail-tui", :executable?
+    assert_match version.to_s, shell_output("#{bin}/kopermail-tui --version")
   end
 end

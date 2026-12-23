@@ -17,14 +17,25 @@ cask "kopermail" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Kopermail.app"
 
-  zap trash: "~/Library/Application Support/kopermail"
+  # data dir is shared with kopermail-tui, zap removes the mail cache of both
+  zap trash: [
+    "~/Library/Application Support/kopermail",
+    "~/Library/Caches/kopermail",
+    "~/Library/LaunchAgents/io.github.bschelst.kopermail.plist",
+    "~/Library/Preferences/io.github.bschelst.Kopermail.plist",
+    "~/Library/Saved Application State/io.github.bschelst.Kopermail.savedState",
+  ]
 
   caveats <<~EOS
-    Kopermail is not notarized yet. On the first start macOS blocks it:
-    open System Settings > Privacy & Security and click "Open Anyway".
+    Kopermail is not notarized yet, so macOS blocks the first start.
+    Open System Settings > Privacy & Security and click "Open Anyway"
+    for Kopermail. This is needed only once.
+
+    Updates: run `brew upgrade --cask kopermail`. The update notice in
+    the app only links to the release page.
   EOS
 end

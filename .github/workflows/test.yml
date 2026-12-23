@@ -1,0 +1,60 @@
+# kopermail project - Schelstraete Bart
+# https://github.com/bschelst/kopermail
+# SPDX-License-Identifier: GPL-3.0-only
+
+# installs the cask and formulas on a real mac, since there is no mac at home
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: tap this checkout
+        run: |
+          tap="$(brew --repository)/Library/Taps/bschelst/homebrew-tap"
+          mkdir -p "$(dirname "$tap")"
+          cp -R "$GITHUB_WORKSPACE" "$tap"
+
+      - name: style
+        run: brew style bschelst/tap
+
+      - name: audit
+        run: |
+          brew audit --strict --online --cask bschelst/tap/kopermail
+          brew audit --strict --online bschelst/tap/kopermail-tui bschelst/tap/kopermail-gateway
+
+      - name: install app
+        run: |
+          brew install --cask bschelst/tap/kopermail
+          test -d /Applications/Kopermail.app
+          ls -l /Applications/Kopermail.app/Contents/MacOS/
+          codesign -dv /Applications/Kopermail.app 2>&1 | head -5
+
+      - name: install tui and gateway
+        run: |
+          brew install bschelst/tap/kopermail-tui bschelst/tap/kopermail-gateway
+          brew test bschelst/tap/kopermail-tui bschelst/tap/kopermail-gateway
+
+      - name: uninstall
+        run: |
+          brew uninstall --cask --zap bschelst/tap/kopermail
+          brew uninstall bschelst/tap/kopermail-tui bschelst/tap/kopermail-gateway
+          test ! -d /Applications/Kopermail.app

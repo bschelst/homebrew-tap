@@ -15,13 +15,21 @@ class KopermailGateway < Formula
   end
 
   depends_on arch: :arm64
-  depends_on :macos
+  depends_on macos: :sonoma
 
   def install
     bin.install "kopermail-gateway"
   end
 
+  def caveats
+    <<~EOS
+      Set it up with `kopermail-gateway init`, see `kopermail-gateway help`.
+      Then add the gateway in Kopermail with its fingerprint
+      (`kopermail-gateway fingerprint`).
+    EOS
+  end
+
   test do
-    assert_predicate bin/"kopermail-gateway", :executable?
+    assert_match version.to_s, shell_output("#{bin}/kopermail-gateway --version")
   end
 end
