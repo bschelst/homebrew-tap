@@ -23,9 +23,9 @@ class KopermailGateway < Formula
 
   def caveats
     <<~EOS
-      Set it up with `kopermail-gateway init`, see `kopermail-gateway help`.
-      Then add the gateway in Kopermail with its fingerprint
-      (`kopermail-gateway fingerprint`).
+      Run `kopermail-gateway setup` once, it asks the questions and
+      shows the values for Kopermail. Guide:
+      https://www.kopermail.com/guide/gateway
     EOS
   end
 
