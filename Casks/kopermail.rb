@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
 cask "kopermail" do
-  version "0.5.31"
-  sha256 "bdd302dcced037c34e7dae5ce5337caded8c351d7da6d8083423daae76891dc5"
+  version "0.5.53"
+  sha256 "d6d8d9f96632df6ff3bfbf49e6fe937de5e21d36d433d1fcbfb439c4146c5d25"
 
   url "https://github.com/bschelst/kopermail/releases/download/v#{version}/kopermail-#{version}-macos-arm64.zip"
   name "Kopermail"
