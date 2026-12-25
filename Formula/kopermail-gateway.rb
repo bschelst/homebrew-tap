@@ -5,8 +5,8 @@
 class KopermailGateway < Formula
   desc "Gateway that lets Kopermail use the mail session of this Mac"
   homepage "https://github.com/bschelst/kopermail"
-  url "https://github.com/bschelst/kopermail/releases/download/v0.5.53/kopermail-gateway-0.5.53-macos-arm64.tar.gz"
-  sha256 "92a2bbc15b8b56a317475fd691b9d717696967c68d601c768e1d60a171c53bf1"
+  url "https://github.com/bschelst/kopermail/releases/download/v0.5.58/kopermail-gateway-0.5.58-macos-arm64.tar.gz"
+  sha256 "a2005287caa32fb7664363c260899a011cb4292eb5ce1cecf3f09815971e7057"
   license "GPL-3.0-only"
 
   livecheck do
